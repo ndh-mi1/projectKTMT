@@ -46,13 +46,16 @@
 ---
 
 ## 3. Quy trình chạy mô phỏng
-Trong thư mục `sim/`, sử dụng các script tiện ích sẵn có:
+Trong thư mục `sim/`, sử dụng các script tiện ích sẵn có (tự động gọi `matmul_ref.py` $\to$ `iverilog` $\to$ `vvp`):
 ```powershell
 # Trên Windows PowerShell
 cd systolic\sim
 .\run_sim.ps1
+
+# Mở giản đồ sóng GTKWave với cấu hình có sẵn (Signed Decimal)
+gtkwave wave.vcd wave_view.gtkw
 ```
-Mở file `wave.vcd` sinh ra bằng GTKWave để chụp ảnh dạng sóng phục vụ báo cáo và slide.
+Ảnh sóng chuẩn cho báo cáo đã được xuất sẵn tại `systolic/sim/waveform_gtkwave_tc1.png`.
 
 ---
 
@@ -65,13 +68,13 @@ Mở file `wave.vcd` sinh ra bằng GTKWave để chụp ảnh dạng sóng ph�
      $$C(N) \approx K^3 \times T_{\text{tile}} + \text{overhead}$$
 2. **PE Utilization:**
    $$\text{Utilization} = \frac{\text{Số phép tính MAC hữu ích}}{64 \times C(N)}$$
-3. **Ghi số liệu:** Điền kết quả vào file `results/systolic_cycles.csv` theo định dạng quy định tại `METRICS.md`.
+3. **Ghi số liệu:** Chạy `py ref/cycle_model.py` (tự động kiểm chứng chu kỳ cho $N = 8, 16$ và tính mô hình cho $N = 8, 64 \dots 2048$) để ghi kết quả vào file `results/systolic_cycles.csv` theo định dạng quy định tại `METRICS.md`.
 
 ---
 
 ## 5. Đóng góp vào Báo cáo cuối kỳ (APA/IEEE) & Thuyết trình (Câu hỏi 3)
 - **Ánh xạ vào Báo cáo cuối kỳ (chuẩn APA & trích dẫn đánh số IEEE `[1]`):**
-  - Mục **IV.1–IV.2** đã hoàn thiện (nguyên lý Systolic Array, Weight-Stationary, lý do triển khai mảng $8 \times 8$, vi kiến trúc PE `int16`/`int32`, ghép lưới `generate`, Skewing) đưa vào **Chương 2 (Phương pháp luận — Sử dụng ngôn ngữ mô tả phần cứng Verilog HDL & công cụ Icarus/GTKWave)**, bổ sung trích dẫn IEEE `[1]` cho Kung & Leiserson (1982) và Jouppi et al. (Google TPU).
+  - Mục **IV.1–IV.2** đã hoàn thiện (nguyên lý Systolic Array, Weight-Stationary, lý do triển khai mảng $8 \times 8$, vi kiến trúc PE `int16`/`int32`, ghép lưới `generate`, Skewing) đưa vào **Chương 2 (Phương pháp luận — Sử dụng ngôn ngữ mô tả phần cứng Verilog HDL & công cụ Icarus/GTKWave)**, gắn trích dẫn IEEE chuẩn cho Kung & Leiserson (1978–1979) `[1]`, Kung (1982) `[2]` và Jouppi et al. (Google TPU v1, 2017) `[3]`.
   - Mục **IV.3–IV.6** (testbench `tb_systolic.v`, đối chiếu bit-exact `matmul_ref.py`, ảnh chụp waveform GTKWave, công thức $C(N)$ và PE Utilization) đưa vào **Chương 3 (Kết quả & Bàn luận)**.
 - **Thuyết trình (Lượt 4):** Huy tự trình bày toàn bộ phần Systolic Array, nhấn mạnh **lý do chỉ triển khai RTL lõi $8 \times 8$ WS** (thay vì full TPU/board FPGA) và **demo chạy `run_sim.ps1` + soi sóng GTKWave** trực tiếp trước lớp.
 - **Bộ 5 câu hỏi phản biện trọng tâm (Huy làm chủ khi Q&A):**

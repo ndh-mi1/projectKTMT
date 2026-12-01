@@ -1,0 +1,12 @@
+{
+  "owner": "Nguyen Dinh Huy (P4)",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H (8 cores, 12 threads)",
+  "cores": 8,
+  "ram_gb": 16,
+  "os": "Windows 11 Home Single Language (Build 26200)",
+  "compiler": "N/A (Verilog-2012 RTL; Python 3.14.7 + NumPy 2.5.2)",
+  "gpu": "N/A",
+  "cuda": "N/A",
+  "icarus": "Icarus Verilog 12.0 (devel) + GTKWave v3.3.100",
+  "date": "2026-12-01"
+}

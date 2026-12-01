@@ -117,9 +117,9 @@ projectKTMT/
 ├── systolic/                          MODULE SYSTOLIC: Huy (toàn bộ)
 │   ├── README.md                      Huy       hướng dẫn thiết kế RTL, mô hình chu kỳ
 │   ├── rtl/                           Huy       pe.v, systolic_array.v
-│   ├── tb/                            Huy       testbench
-│   ├── sim/                           Huy       script Icarus (run_sim.ps1, run_sim.sh)
-│   └── ref/                           Huy       model tham chiếu int16
+│   ├── tb/                            Huy       tb_systolic.v
+│   ├── sim/                           Huy       run_sim.ps1, run_sim.sh, wave_view.gtkw, ảnh GTKWave
+│   └── ref/                           Huy       matmul_ref.py, tc_*.hex
 │
 ├── results/                           KẾT QUẢ ĐO: mỗi người một file
 │   ├── cpu_bench.csv                  Nam       (naive, tiled)
@@ -164,7 +164,7 @@ Link làm việc: https://docs.google.com/document/d/1TXFgWydyJ7rMBT3fG0oTWzDbLh
    - **Giãn dòng & Đoạn văn:** Toàn văn bản dùng khoảng cách dòng nhất quán theo chuẩn APA (chi tiết định dạng Title Page, Heading Level 1–3, căn chỉnh Bảng & Hình xem tại [`docs/MAU-BAO-CAO-APA-IEEE.md`](docs/MAU-BAO-CAO-APA-IEEE.md)).
    - **Bảng và Hình theo APA:** Số thứ tự và tên Bảng (`Bảng 1`, *Tên bảng*) / Hình (`Hình 1`, *Tên hình*) đặt gọn phía trên trước Bảng/Hình, có nguồn/ghi chú (*Note.*) bên dưới nếu cần.
 2. **Trích dẫn & Tài liệu tham khảo chuẩn IEEE ([IEEE Citation Guide](https://pitt.libguides.com/citationhelp/ieee)):**
-   - Dùng kiểu **đánh số trong ngoặc vuông `[1]`, `[2]`** tăng dần theo **đúng thứ tự xuất hiện lần đầu** trong văn bản (ví dụ: *"Kiến trúc Systolic Array được Kung và Leiserson đề xuất năm 1982 [1]."*).
+   - Dùng kiểu **đánh số trong ngoặc vuông `[1]`, `[2]`** tăng dần theo **đúng thứ tự xuất hiện lần đầu** trong văn bản (ví dụ: *"Kiến trúc Systolic Array được Kung và Leiserson đề xuất (1978–1979) [1] và hệ thống hóa trong [2]."*).
    - Mục **Tài liệu tham khảo** liệt kê theo thứ tự số `[1]`, `[2]`... Không dùng trích dẫn kiểu `(Author, Year)` của APA cho tài liệu tham khảo.
 3. **BẮT BUỘC có 1–2 trang Tóm tắt đóng góp thành viên:** Đặt ngay đầu báo cáo (trước nội dung chính), mô tả đóng góp từng người **theo thứ tự từ cao đến thấp** (dùng mẫu trong `docs/MAU-BAO-CAO-APA-IEEE.md`).
 4. **Độc lập, trung thực số liệu & Góp ý văn minh:** Mỗi bạn viết đúng phần mình trên Docs; mọi con số phải lấy trực tiếp từ `results/*.csv`; góp ý phần bạn khác dùng chế độ **Suggesting** hoặc **Comment**.

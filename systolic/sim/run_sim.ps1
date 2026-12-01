@@ -1,6 +1,13 @@
-# Chay mo phong Icarus Verilog (can iverilog trong PATH). Chay: .\run_sim.ps1
+# Chay mo phong Icarus Verilog (can py/python va iverilog trong PATH). Chay: .\run_sim.ps1
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
-iverilog -g2012 -o sim.vvp ../rtl/pe.v ../rtl/systolic_array.v ../tb/tb_systolic.v
+
+if (Get-Command py -ErrorAction SilentlyContinue) {
+    py ../ref/matmul_ref.py
+} elseif (Get-Command python -ErrorAction SilentlyContinue) {
+    python ../ref/matmul_ref.py
+}
+
+iverilog -g2012 -Wall -o sim.vvp ../rtl/pe.v ../rtl/systolic_array.v ../tb/tb_systolic.v
 vvp sim.vvp
-Write-Host "Xong. Neu testbench co dump VCD thi mo wave.vcd bang GTKWave."
+Write-Host "Xong. Mo gian do song GTKWave bang lenh: gtkwave wave.vcd wave_view.gtkw"

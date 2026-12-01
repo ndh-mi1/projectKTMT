@@ -1,0 +1,39 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Fri Nov 27 02:13:34 2026
+[*]
+[dumpfile] "wave.vcd"
+[dumpfile_mtime] "Fri Nov 27 02:12:55 2026"
+[dumpfile_size] 229804
+[savefile] "wave_view.gtkw"
+[timestart] 0
+[size] 1000 600
+[pos] -1 -1
+*-16.425220 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 197
+[signals_width] 126
+[sst_expanded] 1
+[sst_vpaned_height] 153
+@420
+tb_systolic.clk
+tb_systolic.rst_n
+tb_systolic.load_w
+tb_systolic.sim_cycle
+tb_systolic.a_row0[15:0]
+tb_systolic.a_row1[15:0]
+tb_systolic.a_row2[15:0]
+tb_systolic.a_row3[15:0]
+tb_systolic.a_row4[15:0]
+tb_systolic.a_row5[15:0]
+tb_systolic.a_row6[15:0]
+tb_systolic.a_row7[15:0]
+tb_systolic.c_col0[31:0]
+tb_systolic.c_col1[31:0]
+tb_systolic.c_col2[31:0]
+tb_systolic.c_col3[31:0]
+tb_systolic.c_col4[31:0]
+tb_systolic.c_col5[31:0]
+tb_systolic.c_col6[31:0]
+tb_systolic.c_col7[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

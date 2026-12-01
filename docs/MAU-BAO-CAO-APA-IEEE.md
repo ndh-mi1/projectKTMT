@@ -83,6 +83,8 @@ Tham chiếu chính thức: https://pitt.libguides.com/citationhelp/ieee
    `[4] J. L. Hennessy and D. A. Patterson, Computer Architecture: A Quantitative Approach, 6th ed. Cambridge, MA, USA: Morgan Kaufmann, 2019.`
 5. **Tài liệu CUDA & cuBLAS (cho phần GPU của Long — bổ sung ngày truy cập khi xuất bản):**  
    `[5] NVIDIA Corporation, "CUDA C++ Programming Guide," NVIDIA Documentation. [Online]. Available: https://docs.nvidia.com/cuda/cuda-programming-guide/index.html`
-6. **Tài liệu OpenMP / Icarus Verilog (nếu trích dẫn trực tiếp công cụ trong Chương 2):**  
+6. **Tài liệu OpenMP, Icarus Verilog, GTKWave & NumPy (khi trích dẫn công cụ trong Chương 2–3):**  
    `[6] OpenMP Architecture Review Board, "OpenMP Application Program Interface," Version 5.2. [Online]. Available: https://www.openmp.org/specifications/`  
-   `[7] S. Williams, "Icarus Verilog Documentation," [Online]. Available: https://steveicarus.github.io/iverilog/`
+   `[7] S. Williams, "Icarus Verilog Documentation," GitHub Pages. [Online]. Available: https://steveicarus.github.io/iverilog/`  
+   `[8] T. Bybell, "GTKWave Electronic Waveform Viewer," GitHub Pages. [Online]. Available: https://gtkwave.github.io/gtkwave/`  
+   `[9] C. R. Harris et al., "Array programming with NumPy," Nature, vol. 585, no. 7825, pp. 357–362, Sep. 2020.`

@@ -1,1 +1,8 @@
 platform,array_r,array_c,N,cycles,pe_count,macs_per_cycle_peak,utilization,correct
+systolic,8,8,8,23,64,64,0.347826,1
+systolic,8,8,64,5056,64,64,0.810127,1
+systolic,8,8,128,36608,64,64,0.895105,1
+systolic,8,8,256,277504,64,64,0.944649,1
+systolic,8,8,512,2158592,64,64,0.971537,1
+systolic,8,8,1024,17022976,64,64,0.985563,1
+systolic,8,8,2048,135200768,64,64,0.992729,1
