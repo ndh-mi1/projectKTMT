@@ -1,0 +1,12 @@
+{
+    "owner":  "khuong",
+    "cpu":  "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "cores":  8,
+    "threads":  12,
+    "l2_cache_kb":  7168,
+    "l3_cache_kb":  12288,
+    "ram_gb":  24,
+    "os":  "Microsoft Windows 11 Home Single Language 10.0.26200",
+    "compiler":  "gcc.exe (MinGW-W64 x86_64-msvcrt-posix-seh, built by Brecht Sanders) 12.1.0 -O3 -fopenmp",
+    "date":  "2026-11-10"
+}
