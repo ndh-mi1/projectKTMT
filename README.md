@@ -126,10 +126,11 @@ projectKTMT/
 │
 ├── systolic/                          # MODULE SYSTOLIC ARRAY (Huy)
 │   ├── README.md                      # Hướng dẫn thiết kế RTL, dataflow WS, mô hình chu kỳ
+│   ├── DEMO_VA_QA_HUY.md              # Kịch bản Live Demo Icarus/GTKWave & đáp án 5 câu hỏi Q&A
 │   ├── rtl/                           # Mã nguồn Verilog (pe.v, systolic_array.v)
 │   ├── tb/                            # Testbench mô phỏng (tb_systolic.v)
 │   ├── sim/                           # Script Icarus, wave_view.gtkw & ảnh sóng GTKWave
-│   └── ref/                           # Model tham chiếu Python (matmul_ref.py, tc_*.hex)
+│   └── ref/                           # Model Python (matmul_ref.py, cycle_model.py, tc_*.hex)
 │
 ├── results/                           # KẾT QUẢ THỰC NGHIỆM ĐO ĐẠC
 │   ├── cpu_bench.csv                  # Kết quả đo CPU nền (Nam)

@@ -116,10 +116,11 @@ projectKTMT/
 │
 ├── systolic/                          MODULE SYSTOLIC: Huy (toàn bộ)
 │   ├── README.md                      Huy       hướng dẫn thiết kế RTL, mô hình chu kỳ
+│   ├── DEMO_VA_QA_HUY.md              Huy       kịch bản Live Demo & đáp án 5 câu Q&A
 │   ├── rtl/                           Huy       pe.v, systolic_array.v
 │   ├── tb/                            Huy       tb_systolic.v
 │   ├── sim/                           Huy       run_sim.ps1, run_sim.sh, wave_view.gtkw, ảnh GTKWave
-│   └── ref/                           Huy       matmul_ref.py, tc_*.hex
+│   └── ref/                           Huy       matmul_ref.py, cycle_model.py, tc_*.hex
 │
 ├── results/                           KẾT QUẢ ĐO: mỗi người một file
 │   ├── cpu_bench.csv                  Nam       (naive, tiled)
