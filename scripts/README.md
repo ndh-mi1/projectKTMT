@@ -42,8 +42,31 @@ Cương viết script (ví dụ: `scripts/plot_compare.py`) tự động kiểm 
    - Đánh dấu rõ điểm cắt hòa vốn $N^*_{\text{kernel}}$ và $N^*_{\text{E2E}}$.
 3. **Biểu đồ 3 — Xu hướng chu kỳ & Utilization của Systolic Array (Hỗ trợ Chương 3 — Câu hỏi 3 & Câu hỏi 4):**
    - Trục hoành: Kích thước $N$.
-   - Trục tung trái: Số chu kỳ xung clock ($C(N)$).
-   - Trục tung phải: Tỷ lệ sử dụng phần cứng PE Utilization (%).
+   - Vẽ thành **2 panel xếp dọc, dùng chung trục $N$**: panel trên là số chu kỳ $C(N)$ (thang log), panel dưới là PE Utilization (%).
+   - Không dùng 2 trục tung trên cùng một khung: hai thang đo khác nhau dễ khiến người xem đọc nhầm chỗ hai đường cắt nhau.
+4. **Biểu đồ 1b — Ablation tại $N$ cố định** (mặc định $N = 1024$): cột Speedup so với naive cho từng mức tối ưu.
+5. **`summary.md`**: bảng số liệu tổng hợp (GFLOPS đỉnh, speedup, % thời gian copy PCIe tại $N$ nhỏ nhất và lớn nhất, $N^*$, chu kỳ & utilization) để chép vào **Mục 3.4**.
+
+> Bản nháp báo cáo phần của Cương (Mục **2.1, 2.5, 3.4, 3.5**): [`scripts/docs/BAO_CAO_PHAN_CUONG.md`](docs/BAO_CAO_PHAN_CUONG.md).
+
+### Tạo file cấu hình máy `results/env_<tên>.json`
+```powershell
+python scripts/make_env.py --owner cuong --compiler "N/A (chi chay scripts Python)"
+```
+Script tự đọc tên CPU, số lõi, RAM, hệ điều hành, phiên bản Python và ghi theo đúng mẫu `env.template.json`. Thêm `--force` nếu file đã tồn tại. Các bạn khác dùng được luôn, ví dụ Long thêm `--gpu "Tesla T4" --cuda 12.2`, Huy thêm `--icarus 12.0`.
+
+### Cách chạy script `plot_compare.py`
+```powershell
+# Từ thư mục gốc repo
+pip install -r scripts/requirements.txt
+python scripts/plot_compare.py            # số liệu thật trong results/ -> results/plots/
+python scripts/plot_compare.py --demo     # dữ liệu GIẢ (scripts/mock_data/) -> results/plots/demo/
+python scripts/plot_compare.py --fixed-n 2048 --gpu-impl cuda_naive
+```
+- File CSV nào còn trống thì script in cảnh báo và bỏ qua biểu đồ tương ứng.
+- Dòng có `correct != 1` bị loại. Nếu một cặp (impl, N) có nhiều dòng thì lấy trung vị.
+- **$N^*$** được định nghĩa là $N$ nhỏ nhất mà GPU nhanh hơn CPU tốt nhất **và vẫn nhanh hơn ở mọi $N$ lớn hơn đã đo**. Chỉ xét các $N$ có mặt ở cả CPU và GPU, nên hai bên phải đo chung dải $N$.
+- Không commit `results/plots/demo/` và `scripts/mock_data/` vào báo cáo; đó là dữ liệu giả.
 
 ---
 
