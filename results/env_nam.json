@@ -1,0 +1,14 @@
+{
+    "owner":  "nam",
+    "cpu":  "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "cores":  4,
+    "threads":  8,
+    "l2_cache_kb":  5120,
+    "l3_cache_kb":  8192,
+    "max_clock_mhz":  2401,
+    "avx2":  "co",
+    "ram_gb":  7.7,
+    "os":  "Microsoft Windows 11 Home 10.0.26300",
+    "compiler":  "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0 -O3 -std=c11 -fopenmp",
+    "date":  "2026-12-08"
+}
