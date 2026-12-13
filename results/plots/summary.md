@@ -4,7 +4,19 @@
 
 | impl | GFLOPS max | tại N |
 |---|---|---|
-| (chưa có số liệu) | | |
+| naive | 4.36 | 128 |
+| tiled | 5.89 | 128 |
+| openmp | 23.20 | 512 |
+| simd | 114.63 | 512 |
+
+## Ablation tại N = 1024
+
+| impl | time_ms | GFLOPS | Speedup vs naive |
+|---|---|---|---|
+| naive | 3530.079 | 0.61 | ×1.0 |
+| tiled | 603.336 | 3.56 | ×5.9 |
+| openmp | 107.118 | 20.05 | ×33.0 |
+| simd | 18.998 | 113.04 | ×185.8 |
 
 ## GPU — Tesla T4
 
@@ -14,6 +26,13 @@
 | cuda_naive | 472.6 (N=2048) | 379.5 (N=4096) | 79.6% (N=64) | 11.8% (N=4096) |
 
 % copy PCIe = (T_H2D + T_D2H) / T_E2E × 100%.
+
+### Điểm hoà vốn N* (so với CPU tốt nhất tại cùng N)
+
+| GPU impl | N*_kernel | N*_E2E |
+|---|---|---|
+| cublas | ≤ 64 (GPU thắng ở mọi N đã đo) | 128 |
+| cuda_naive | ≤ 64 (GPU thắng ở mọi N đã đo) | ≤ 64 (GPU thắng ở mọi N đã đo) |
 
 ## Systolic 8×8 WS (int16 MAC, acc int32)
 

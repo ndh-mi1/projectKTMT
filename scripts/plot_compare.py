@@ -4,10 +4,12 @@ plot_compare.py — Nhóm 15 (MI4344)
 Tác giả: Nguyễn Thanh Cương (P5, MSSV 202418857)
 
 Đọc 4 file CSV trong results/ (CHỈ ĐỌC, không ghi đè) và xuất vào results/plots/:
-  01_cpu_ablation_gflops.png     Biểu đồ 1: GFLOPS theo N của naive/tiled/openmp/simd
-  01b_cpu_speedup_N<n>.png        Biểu đồ 1b: Speedup so với naive tại một N cố định (ablation)
-  02_gpu_vs_cpu_breakeven.png    Biểu đồ 2: Thời gian (log-log) CPU tốt nhất vs GPU kernel vs GPU E2E, đánh dấu N*
-  03_systolic_cycles_util.png    Biểu đồ 3: C(N) và PE utilization theo N (2 panel chung trục N)
+  01_cpu_time_naive_vs_tiled.png Biểu đồ 1: Thời gian naive vs tiled (1 luồng, log-log) — nền CPU
+  02_cpu_ablation_gflops.png     Biểu đồ 2: GFLOPS theo N của naive/tiled/openmp/simd
+  03_cpu_speedup_N<n>.png        Biểu đồ 3: Speedup so với naive tại một N cố định (ablation)
+  04_gpu_time_breakdown.png      Biểu đồ 4: Tỷ trọng kernel vs truyền PCIe (H2D+D2H) theo N (cột 100%)
+  05_gpu_vs_cpu_breakeven.png    Biểu đồ 5: Thời gian (log-log) CPU tốt nhất vs GPU kernel vs GPU E2E, đánh dấu N*
+  06_systolic_cycles_util.png    Biểu đồ 6: C(N) và PE utilization theo N (2 panel chung trục N)
   summary.md                     Bảng số liệu cho Mục 3.4 (so sánh chéo) + N* cho Mục 3.2 / 3.4
 
 Cách chạy (từ thư mục gốc repo):
@@ -193,7 +195,47 @@ def spread_labels(ys: list[float], min_ratio: float = 1.18) -> list[float]:
 
 
 # ----------------------------------------------------------------------------
-# Biểu đồ 1 & 1b — CPU ablation
+# Biểu đồ 1 — CPU nền: thời gian naive vs tiled (1 luồng)
+# ----------------------------------------------------------------------------
+def _ms_label(y: float) -> str:
+    """Nhãn thời gian gọn: 0.13 / 9.49 / 121 / 3,530 / 106,962."""
+    if y >= 100:
+        return f"{y:,.0f}"
+    if y >= 1:
+        return f"{y:.2f}"
+    return f"{y:.2f}"
+
+
+def plot_cpu_time(cpu: pd.DataFrame, out: Path, demo: bool) -> None:
+    """Thời gian chạy naive vs tiled (1 luồng, T=32) theo N, thang log-log.
+    Cho thấy cache tiling tách khỏi naive ở N lớn (giảm cache miss)."""
+    sub = cpu[cpu["impl"].isin(["naive", "tiled"])]
+    if sub.empty or "naive" not in set(sub["impl"]):
+        warn("Thiếu naive/tiled -> bỏ qua biểu đồ 1 (thời gian nền CPU).")
+        return
+    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    for impl in ("naive", "tiled"):
+        d = sub[sub["impl"] == impl]
+        if d.empty:
+            continue
+        ax.plot(d["N"], d["time_ms"], marker="o", color=CPU_COLOR[impl],
+                label=f"{impl} (1 luồng)", markeredgecolor=SURFACE, markeredgewidth=1.5)
+        for x, y in zip(d["N"], d["time_ms"]):
+            ax.annotate(_ms_label(y), xy=(x, y), xytext=(0, 7), textcoords="offset points",
+                        ha="center", fontsize=8, color=TEXT_2)
+    log2_x(ax, sub["N"].unique())
+    ax.set_yscale("log")
+    ax.set_ylabel("Thời gian (ms, thang log)")
+    ax.set_title("Biểu đồ 1 — CPU nền: thời gian naive vs tiled (1 luồng, T=32)")
+    ax.legend(loc="upper left", fontsize=9)
+    ax.margins(x=0.06)
+    watermark(fig, demo)
+    fig.savefig(out / "01_cpu_time_naive_vs_tiled.png")
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------------------
+# Biểu đồ 2 & 3 — CPU ablation (GFLOPS theo N + speedup tại N cố định)
 # ----------------------------------------------------------------------------
 def plot_cpu(cpu: pd.DataFrame, out: Path, fixed_n: int, demo: bool) -> dict:
     impls = [i for i in CPU_ORDER if i in set(cpu["impl"])]
@@ -211,14 +253,14 @@ def plot_cpu(cpu: pd.DataFrame, out: Path, fixed_n: int, demo: bool) -> dict:
     log2_x(ax, cpu["N"].unique())
     ax.set_yscale("log")
     ax.set_ylabel("GFLOPS (thang log)")
-    ax.set_title("Biểu đồ 1 — CPU: hiệu năng 4 mức tối ưu theo N")
+    ax.set_title("Biểu đồ 2 — CPU: hiệu năng 4 mức tối ưu theo N")
     ys = spread_labels([p[2] for p in last_pts])
     for (impl, x, _), y in zip(last_pts, ys):
         end_label(ax, x, y, impl, CPU_COLOR[impl])
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=len(impls), fontsize=9)
     ax.margins(x=0.08)
     watermark(fig, demo)
-    fig.savefig(out / "01_cpu_ablation_gflops.png")
+    fig.savefig(out / "02_cpu_ablation_gflops.png")
     plt.close(fig)
 
     # 1b: speedup tại N cố định
@@ -240,17 +282,54 @@ def plot_cpu(cpu: pd.DataFrame, out: Path, fixed_n: int, demo: bool) -> dict:
         ax.annotate(f"×{v:.1f}", xy=(b.get_x() + b.get_width() / 2, v), xytext=(0, 4),
                     textcoords="offset points", ha="center", fontsize=9, color=TEXT_1)
     ax.set_ylabel("Speedup so với naive (lần)")
-    ax.set_title(f"Biểu đồ 1b — Ablation tại N = {fixed_n}")
+    ax.set_title(f"Biểu đồ 3 — Ablation: speedup so với naive tại N = {fixed_n}")
     ax.grid(axis="x", visible=False)
     ax.set_ylim(0, max(vals) * 1.15)
     watermark(fig, demo)
-    fig.savefig(out / f"01b_cpu_speedup_N{fixed_n}.png")
+    fig.savefig(out / f"03_cpu_speedup_N{fixed_n}.png")
     plt.close(fig)
     return res
 
 
 # ----------------------------------------------------------------------------
-# Biểu đồ 2 — GPU vs CPU, điểm hoà vốn N*
+# Biểu đồ 4 — GPU: tỷ trọng kernel vs truyền PCIe (H2D+D2H), cột 100% theo N
+# ----------------------------------------------------------------------------
+def plot_gpu_breakdown(gpu: pd.DataFrame, gpu_name: str | None, gpu_impl: str,
+                       out: Path, demo: bool) -> None:
+    """Cột chồng 100%: mỗi N tách thành %T_kernel và %truyền PCIe (H2D+D2H).
+    Cho thấy với GPU rời, phần lớn thời gian E2E là chép dữ liệu qua PCIe."""
+    if gpu_impl not in set(gpu["impl"]):
+        warn(f"gpu_bench.csv không có '{gpu_impl}' -> bỏ qua biểu đồ 4 (breakdown).")
+        return
+    g = gpu[gpu["impl"] == gpu_impl].sort_values("N")
+    pcie = g["h2d_ms"] + g["d2h_ms"]
+    total = pcie + g["kernel_ms"]
+    kpct = (g["kernel_ms"] / total * 100).to_numpy()
+    ppct = (pcie / total * 100).to_numpy()
+    xs = [str(int(n)) for n in g["N"]]
+
+    fig, ax = plt.subplots(figsize=(7.8, 4.6))
+    ax.bar(xs, kpct, color=SERIES[2], label="T_kernel (%)", edgecolor=SURFACE, linewidth=1.5)
+    ax.bar(xs, ppct, bottom=kpct, color=SERIES[1], label="Truyền PCIe H2D + D2H (%)",
+           edgecolor=SURFACE, linewidth=1.5)
+    for i in range(len(xs)):
+        ax.annotate(f"{kpct[i]:.1f}%", (i, kpct[i] / 2), ha="center", va="center",
+                    fontsize=8, color="white")
+        ax.annotate(f"{ppct[i]:.1f}%", (i, kpct[i] + ppct[i] / 2), ha="center", va="center",
+                    fontsize=8, color="white")
+    ax.set_ylim(0, 100)
+    ax.set_ylabel("Tỷ trọng thời gian E2E (%)")
+    ax.set_xlabel(f"Kích thước ma trận N ({gpu_impl} trên {gpu_name or 'GPU'})")
+    ax.set_title(f"Biểu đồ 4 — GPU: tỷ trọng truyền PCIe vs kernel ({gpu_impl})")
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.24), ncols=2, fontsize=9)
+    watermark(fig, demo)
+    fig.savefig(out / "04_gpu_time_breakdown.png")
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------------------
+# Biểu đồ 5 — GPU vs CPU, điểm hoà vốn N*
 # ----------------------------------------------------------------------------
 def cpu_best(cpu: pd.DataFrame) -> pd.DataFrame:
     """CPU tốt nhất tại mỗi N = impl có time_ms nhỏ nhất (thường là simd/openmp)."""
@@ -310,7 +389,7 @@ def plot_gpu(cpu: pd.DataFrame, gpu: pd.DataFrame, gpu_name: str | None, gpu_imp
     ax.set_yscale("log")
     ax.set_ylabel("Thời gian (ms, thang log)")
     title_gpu = f" trên {gpu_name}" if gpu_name else ""
-    ax.set_title(f"Biểu đồ 2 — GPU{title_gpu} vs CPU: điểm hoà vốn N*")
+    ax.set_title(f"Biểu đồ 5 — GPU{title_gpu} vs CPU: điểm hoà vốn N*")
 
     ymax = ax.get_ylim()[1]
     # hai nhãn N* đặt so le theo chiều dọc để không đè nhau khi hai N* gần nhau
@@ -325,13 +404,13 @@ def plot_gpu(cpu: pd.DataFrame, gpu: pd.DataFrame, gpu_name: str | None, gpu_imp
     ax.legend(loc="lower right", fontsize=8.5)
     ax.margins(x=0.05)
     watermark(fig, demo)
-    fig.savefig(out / "02_gpu_vs_cpu_breakeven.png")
+    fig.savefig(out / "05_gpu_vs_cpu_breakeven.png")
     plt.close(fig)
     return res
 
 
 # ----------------------------------------------------------------------------
-# Biểu đồ 3 — Systolic: C(N) và utilization (2 panel, chung trục N — không dùng 2 trục y)
+# Biểu đồ 6 — Systolic: C(N) và utilization (2 panel, chung trục N — không dùng 2 trục y)
 # ----------------------------------------------------------------------------
 def plot_systolic(s: pd.DataFrame, out: Path, demo: bool) -> None:
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 5.6), sharex=True,
@@ -339,7 +418,7 @@ def plot_systolic(s: pd.DataFrame, out: Path, demo: bool) -> None:
     a1.plot(s["N"], s["cycles"], marker="o", color=SERIES[0], markeredgecolor=SURFACE, markeredgewidth=1.5)
     a1.set_yscale("log")
     a1.set_ylabel("Số chu kỳ C(N)\n(thang log)")
-    a1.set_title("Biểu đồ 3 — Systolic Array 8×8 WS: số chu kỳ và hiệu suất PE theo N")
+    a1.set_title("Biểu đồ 6 — Systolic Array 8×8 WS: số chu kỳ và hiệu suất PE theo N")
     for x, y in zip(s["N"], s["cycles"]):
         a1.annotate(short_num(y), xy=(x, y), xytext=(0, 7), textcoords="offset points",
                     ha="center", fontsize=8, color=TEXT_2)
@@ -354,7 +433,7 @@ def plot_systolic(s: pd.DataFrame, out: Path, demo: bool) -> None:
     log2_x(a2, s["N"].unique())
     a1.margins(y=0.15)
     watermark(fig, demo)
-    fig.savefig(out / "03_systolic_cycles_util.png")
+    fig.savefig(out / "06_systolic_cycles_util.png")
     plt.close(fig)
 
 
@@ -493,13 +572,16 @@ def main() -> None:
     cpu, gpu, gpu_name, sys_ = load_all(results)
     cpu_res, gpu_res = {}, {}
     if cpu is not None:
-        cpu_res = plot_cpu(cpu, out, a.fixed_n, a.demo)
+        plot_cpu_time(cpu, out, a.demo)                 # biểu đồ 1
+        cpu_res = plot_cpu(cpu, out, a.fixed_n, a.demo)  # biểu đồ 2 & 3
+    if gpu is not None:
+        plot_gpu_breakdown(gpu, gpu_name, a.gpu_impl, out, a.demo)  # biểu đồ 4
     if cpu is not None and gpu is not None:
-        gpu_res = plot_gpu(cpu, gpu, gpu_name, a.gpu_impl, out, a.demo)
+        gpu_res = plot_gpu(cpu, gpu, gpu_name, a.gpu_impl, out, a.demo)  # biểu đồ 5
     elif gpu is not None:
-        warn("Có GPU nhưng chưa có CPU -> chưa tính được N*, bỏ qua biểu đồ 2.")
+        warn("Có GPU nhưng chưa có CPU -> chưa tính được N*, bỏ qua biểu đồ 5.")
     if sys_ is not None:
-        plot_systolic(sys_, out, a.demo)
+        plot_systolic(sys_, out, a.demo)                # biểu đồ 6
     write_summary(out, cpu, gpu, gpu_name, sys_, cpu_res, gpu_res, a.demo)
     print(f"Xong. Ảnh và summary.md ở: {out}")
 
