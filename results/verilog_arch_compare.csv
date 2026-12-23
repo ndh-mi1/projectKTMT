@@ -1,0 +1,6 @@
+platform,parallel_units,peak_mac_per_cycle,cycles,useful_mac,mac_per_cycle,utilization_pct,correct
+scalar_1lane,1,1,8,8,1.000000,100.000000,1
+simd_8lane,8,8,1,8,8.000000,100.000000,1
+simt_4lane_nohide,4,4,8,16,2.000000,50.000000,1
+simt_4lane_hide,4,4,8,32,4.000000,100.000000,1
+systolic_8x8,64,64,23,512,22.260870,34.782609,1
