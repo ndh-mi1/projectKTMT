@@ -16,4 +16,4 @@ if (Get-Command py -ErrorAction SilentlyContinue) {
 } elseif (Get-Command python -ErrorAction SilentlyContinue) {
     python ../ref/cycle_model.py
 }
-Write-Host "Xong. Mo gian do song GTKWave bang lenh: gtkwave wave.vcd wave_view.gtkw"
+Write-Host "HOAN TAT! Go lenh sau de mo gian do song: gtkwave wave.vcd wave_view.gtkw" -ForegroundColor Green

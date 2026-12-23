@@ -112,11 +112,14 @@ def verify_strip_cycle_exact(n_rows: int = 16) -> None:
     assert np.array_equal(hw_c, c_ref), f"Strip check failed for n_rows={n_rows}"
     total_cycles = T_LOAD + compute_cycles
     assert total_cycles == T_LOAD + n_rows + 14
-    print(f"[OK] Behavioral cycle-exact strip check (N_rows={n_rows}x8): "
-          f"{n_rows * ARRAY_C}/{n_rows * ARRAY_C} BIT-EXACT, T_strip={total_cycles} cycles.")
+    print(f"[OK] Kiem tra day lien {n_rows} hang: Dung {n_rows * ARRAY_C}/{n_rows * ARRAY_C} so | {total_cycles} chu ky")
 
 
 def main() -> None:
+    print("\n" + "=" * 78)
+    print("BUOC 3/3: TINH SO CHU KY CHO MA TRAN LON (N = 8..2048)")
+    print("=" * 78)
+
     # 1. Verify both N=8 (RTL match = 23) and N=16 continuous strip (= 31)
     verify_strip_cycle_exact(8)
     verify_strip_cycle_exact(16)
@@ -127,9 +130,9 @@ def main() -> None:
         "pe_count", "macs_per_cycle_peak", "utilization", "correct"
     ]
     rows = []
-    print("\n" + "=" * 92)
-    print(f"{'N':>6} | {'K=N/8':>5} | {'C_ws (cycles)':>14} | {'U_ws (%)':>9} | {'C_seq (cycles)':>14} | {'U_seq (%)':>9}")
-    print("-" * 92)
+    print("\n" + "-" * 78)
+    print(f"{'N':>6} | {'K=N/8':>5} | {'Chu ky (WS)':>14} | {'Hieu suat WS':>12} | {'Chu ky doc lap':>14} | {'Hieu suat DL':>12}")
+    print("-" * 78)
 
     for n in N_LIST:
         k = n // ARRAY_R
@@ -139,16 +142,16 @@ def main() -> None:
             "systolic", ARRAY_R, ARRAY_C, n, c_ws,
             PE_COUNT, PE_COUNT, f"{u_ws:.6f}", 1
         ])
-        print(f"{n:>6} | {k:>5} | {c_ws:>14,} | {u_ws*100:>8.2f}% | {c_seq:>14,} | {u_seq*100:>8.2f}%")
+        print(f"{n:>6} | {k:>5} | {c_ws:>14,} | {u_ws*100:>11.2f}% | {c_seq:>14,} | {u_seq*100:>11.2f}%")
 
-    print("=" * 92)
+    print("-" * 78)
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(header)
         writer.writerows(rows)
 
-    print(f"\nWrote {len(rows)} rows to {CSV_PATH}")
+    print(f"-> Da luu {len(rows)} dong so lieu vao results/systolic_cycles.csv")
 
 
 if __name__ == "__main__":

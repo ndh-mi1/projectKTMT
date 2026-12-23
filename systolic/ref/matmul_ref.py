@@ -87,7 +87,7 @@ def main():
     hex_c_lines = []
 
     print("=" * 68)
-    print("GOLDEN REFERENCE MODEL (Python/NumPy int16 -> int32) - Systolic 8x8")
+    print("BUOC 1/3: PYTHON TAO 3 BO TEST 8x8 VA TINH DAP AN CHUAN")
     print("=" * 68)
 
     for name, a, b in test_cases:
@@ -98,9 +98,9 @@ def main():
             raise OverflowError(f"{name} exceeds signed int32 range: [{min_val}, {max_val}]")
         c_ref = c_i64.astype(np.int32)
 
-        print(f"[{name}] int32 range: [{min_val}, {max_val}] (safe in int32)")
+        print(f"[{name:<18}] Mien gia tri C = [{min_val}, {max_val}] (khong tran int32)")
         if name == "TC1_Basic_Small":
-            print("  TC1 Reference Matrix C[0..7][0..7]:")
+            print("  Dap an chuan C (TC1):")
             for row in c_ref:
                 print("   ", " ".join(f"{int(v):5d}" for v in row))
 
@@ -114,7 +114,7 @@ def main():
     (ref_dir / "tc_b.hex").write_text("\n".join(hex_b_lines) + "\n", encoding="utf-8")
     (ref_dir / "tc_c_ref.hex").write_text("\n".join(hex_c_lines) + "\n", encoding="utf-8")
 
-    print(f"Generated 3 test cases ({len(hex_c_lines)} elements) -> {ref_dir}")
+    print(f"-> Da luu 3 bo test ({len(hex_c_lines)} phan tu) vao systolic/ref/*.hex")
 
 
 if __name__ == "__main__":
